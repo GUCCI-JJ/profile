@@ -1,4 +1,5 @@
 import { Block } from './Block'
+import { Interactive } from './Interactive'
 
 /** 房间边长（x、z 方向）与墙高。地板中心在原点，墙在 x=-HALF 与 z=-HALF 两侧。 */
 export const ROOM_SIZE = 8
@@ -270,14 +271,26 @@ export function Room() {
   return (
     <group>
       <Walls />
-      <Window />
       <WallFrames />
       <Rug />
-      <Desk />
       <Chair />
-      <Bookshelf />
-      <Plant />
-      <FloorLamp />
+
+      {/* 可交互物体：pivot 取物体底部中心，labelY 是提示气泡的高度 */}
+      <Interactive id="window" pivot={[2, 2.4, -HALF + 0.02]} labelY={1.3}>
+        <Window />
+      </Interactive>
+      <Interactive id="desk" pivot={[-1.6, 0, -HALF + 0.9]} labelY={2.5}>
+        <Desk />
+      </Interactive>
+      <Interactive id="bookshelf" pivot={[-HALF + 0.45, 0, 1.2]} labelY={3.3}>
+        <Bookshelf />
+      </Interactive>
+      <Interactive id="plant" pivot={[HALF - 0.8, 0, -HALF + 0.8]} labelY={2.2}>
+        <Plant />
+      </Interactive>
+      <Interactive id="lamp" pivot={[HALF - 0.7, 0, 1.6]} labelY={3.1}>
+        <FloorLamp />
+      </Interactive>
     </group>
   )
 }
