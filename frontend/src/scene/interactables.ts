@@ -1,4 +1,4 @@
-export type InteractableId = 'bookshelf' | 'desk' | 'window' | 'plant' | 'lamp'
+export type InteractableId = 'bookshelf' | 'desk' | 'window' | 'plant' | 'guitar'
 
 export type Interactable = {
   id: InteractableId
@@ -41,11 +41,11 @@ export const INTERACTABLES: Record<InteractableId, Interactable> = {
     stand: [2.0, -2.0],
     lookAt: [3.2, -3.2],
   },
-  lamp: {
-    id: 'lamp',
-    title: '落地灯',
+  guitar: {
+    id: 'guitar',
+    title: '吉他',
     hint: '兴趣爱好',
-    stand: [2.3, 1.6],
+    stand: [3.0, 2.7],
     lookAt: [3.3, 1.6],
   },
 }

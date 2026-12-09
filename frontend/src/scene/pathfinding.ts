@@ -28,7 +28,7 @@ const OBSTACLES: Rect[] = [
   inflated(-2.9, -0.3, -3.75, -2.45), // 书桌
   inflated(-2.0, -1.2, -2.3, -1.5), // 椅子
   inflated(2.7, 3.7, -3.7, -2.7), // 绿植
-  inflated(3.0, 3.6, 1.3, 1.9), // 落地灯
+  inflated(2.8, 3.8, 1.25, 1.95), // 吉他和琴架
 ]
 
 export function isWalkable(x: number, z: number): boolean {

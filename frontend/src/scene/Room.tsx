@@ -21,7 +21,10 @@ const COLORS = {
   pot: '#d97b5a',
   leaf: '#7cc68a',
   leafDark: '#5fb072',
-  lamp: '#ffd98a',
+  guitar: '#e39a4f',
+  guitarTop: '#f3c183',
+  hole: '#3b2a22',
+  neck: '#8a5532',
 }
 
 function Walls() {
@@ -219,27 +222,59 @@ function Plant() {
   )
 }
 
-function FloorLamp() {
+/** 立在琴架上的吉他，正面朝 +z（朝向镜头一侧）。 */
+function Guitar() {
   return (
     <group position={[HALF - 0.7, 0, 1.6]}>
-      <mesh position={[0, 0.05, 0]} castShadow>
-        <cylinderGeometry args={[0.3, 0.3, 0.1, 24]} />
-        <meshStandardMaterial color={COLORS.woodDark} />
-      </mesh>
-      <mesh position={[0, 1.2, 0]} castShadow>
-        <cylinderGeometry args={[0.04, 0.04, 2.3, 12]} />
-        <meshStandardMaterial color={COLORS.woodDark} />
-      </mesh>
-      <mesh position={[0, 2.4, 0]} castShadow>
-        <cylinderGeometry args={[0.28, 0.42, 0.55, 24, 1, true]} />
-        <meshStandardMaterial
-          color={COLORS.lamp}
-          emissive={COLORS.lamp}
-          emissiveIntensity={0.5}
-          side={2}
-        />
-      </mesh>
-      <pointLight position={[0, 2.3, 0]} intensity={4} distance={5} color={COLORS.lamp} />
+      {/* 琴架：底座 + 立柱 + 托臂 */}
+      <Block size={[0.8, 0.06, 0.5]} color={COLORS.woodDark} position={[0, 0.03, -0.05]} radius={0.03} />
+      <Block size={[0.07, 0.62, 0.07]} color={COLORS.woodDark} position={[0, 0.34, -0.12]} radius={0.03} />
+      <Block size={[0.55, 0.06, 0.1]} color={COLORS.woodDark} position={[0, 0.62, -0.06]} radius={0.03} />
+      <Block size={[0.06, 0.2, 0.1]} color={COLORS.woodDark} position={[-0.28, 0.7, -0.06]} radius={0.03} />
+      <Block size={[0.06, 0.2, 0.1]} color={COLORS.woodDark} position={[0.28, 0.7, -0.06]} radius={0.03} />
+
+      {/* 琴身：下琴箱 + 腰 + 上琴箱，略向后仰 */}
+      <group position={[0, 1.02, 0]} rotation={[-0.08, 0, 0]}>
+        <mesh rotation={[Math.PI / 2, 0, 0]} castShadow receiveShadow>
+          <cylinderGeometry args={[0.42, 0.42, 0.2, 40]} />
+          <meshStandardMaterial color={COLORS.guitar} roughness={0.7} />
+        </mesh>
+        <Block size={[0.42, 0.4, 0.2]} color={COLORS.guitar} position={[0, 0.3, 0]} radius={0.06} />
+        <mesh position={[0, 0.5, 0]} rotation={[Math.PI / 2, 0, 0]} castShadow receiveShadow>
+          <cylinderGeometry args={[0.3, 0.3, 0.2, 40]} />
+          <meshStandardMaterial color={COLORS.guitar} roughness={0.7} />
+        </mesh>
+        {/* 面板：略浅，盖在琴身正面 */}
+        <mesh position={[0, 0, 0.101]} rotation={[Math.PI / 2, 0, 0]}>
+          <cylinderGeometry args={[0.36, 0.36, 0.01, 40]} />
+          <meshStandardMaterial color={COLORS.guitarTop} roughness={0.7} />
+        </mesh>
+        <mesh position={[0, 0.5, 0.101]} rotation={[Math.PI / 2, 0, 0]}>
+          <cylinderGeometry args={[0.24, 0.24, 0.01, 40]} />
+          <meshStandardMaterial color={COLORS.guitarTop} roughness={0.7} />
+        </mesh>
+        <Block size={[0.36, 0.34, 0.01]} color={COLORS.guitarTop} position={[0, 0.3, 0.101]} radius={0.04} />
+        {/* 音孔 */}
+        <mesh position={[0, 0.12, 0.108]}>
+          <circleGeometry args={[0.11, 32]} />
+          <meshStandardMaterial color={COLORS.hole} roughness={0.9} />
+        </mesh>
+        {/* 琴桥 */}
+        <Block size={[0.26, 0.05, 0.03]} color={COLORS.hole} position={[0, -0.2, 0.115]} radius={0.015} />
+
+        {/* 琴颈、指板、琴头 */}
+        <Block size={[0.1, 0.95, 0.08]} color={COLORS.neck} position={[0, 1.2, -0.01]} radius={0.03} />
+        <Block size={[0.075, 0.9, 0.02]} color={COLORS.hole} position={[0, 1.15, 0.04]} radius={0.01} />
+        <Block size={[0.18, 0.3, 0.07]} color={COLORS.neck} position={[0, 1.8, -0.01]} radius={0.04} />
+        {[-0.115, 0.115].map((x) =>
+          [1.74, 1.86].map((y) => (
+            <mesh key={`${x}${y}`} position={[x, y, -0.01]} castShadow>
+              <sphereGeometry args={[0.032, 12, 12]} />
+              <meshStandardMaterial color={COLORS.white} roughness={0.5} />
+            </mesh>
+          )),
+        )}
+      </group>
     </group>
   )
 }
@@ -288,8 +323,8 @@ export function Room() {
       <Interactive id="plant" pivot={[HALF - 0.8, 0, -HALF + 0.8]} labelY={2.2}>
         <Plant />
       </Interactive>
-      <Interactive id="lamp" pivot={[HALF - 0.7, 0, 1.6]} labelY={3.1}>
-        <FloorLamp />
+      <Interactive id="guitar" pivot={[HALF - 0.7, 0, 1.6]} labelY={3.3}>
+        <Guitar />
       </Interactive>
     </group>
   )
