@@ -98,3 +98,14 @@ body,
     opacity: 0;
   }
 }
+
+/* 俯身看盆景时飘出的小花：配色换成粉色系 */
+.notes.bend span:nth-child(1) {
+  color: #f08fa0;
+}
+.notes.bend span:nth-child(2) {
+  color: #f6b26b;
+}
+.notes.bend span:nth-child(3) {
+  color: #e98782;
+}

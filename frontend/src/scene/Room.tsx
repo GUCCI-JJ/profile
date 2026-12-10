@@ -108,7 +108,9 @@ function Desk() {
       <Block size={[0.12, 0.3, 0.1]} color={COLORS.white} position={[0, 1.31, -0.25]} />
       <Block size={[0.5, 0.05, 0.3]} color={COLORS.white} position={[0, 1.18, -0.25]} />
       {/* 键盘 */}
-      <Block size={[0.8, 0.05, 0.28]} color={COLORS.white} position={[0, 1.19, 0.2]} />
+      <Block size={[0.8, 0.05, 0.28]} color={COLORS.white} position={[0, 1.19, 0.42]} radius={0.02} />
+      {/* 鼠标 */}
+      <Block size={[0.1, 0.04, 0.16]} color={COLORS.white} position={[0.6, 1.18, 0.42]} radius={0.02} />
       {/* 马克杯 */}
       <mesh position={[0.95, 1.27, 0.15]} castShadow>
         <cylinderGeometry args={[0.1, 0.1, 0.22, 20]} />
@@ -120,7 +122,7 @@ function Desk() {
 
 function Chair() {
   return (
-    <group position={[-1.6, 0, -HALF + 2.1]} rotation={[0, Math.PI, 0]}>
+    <group position={[-1.6, 0, -HALF + 2.0]} rotation={[0, Math.PI, 0]}>
       <Block size={[0.8, 0.14, 0.8]} color={COLORS.rugTrim} position={[0, 0.7, 0]} radius={0.06} />
       <Block size={[0.8, 0.8, 0.14]} color={COLORS.rugTrim} position={[0, 1.15, -0.33]} radius={0.06} />
       {[
