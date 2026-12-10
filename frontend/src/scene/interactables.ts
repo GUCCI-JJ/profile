@@ -10,6 +10,8 @@ export type Interactable = {
   stand: [number, number]
   /** 到达后小人面向的点 [x, z] */
   lookAt: [number, number]
+  /** 到达后的姿势；不填表示站着。'sit' 表示取下吉他坐到地上弹奏 */
+  pose?: 'sit'
 }
 
 export const INTERACTABLES: Record<InteractableId, Interactable> = {
@@ -45,8 +47,9 @@ export const INTERACTABLES: Record<InteractableId, Interactable> = {
     id: 'guitar',
     title: '吉他',
     hint: '兴趣爱好',
-    stand: [3.0, 2.7],
+    stand: [1.9, 1.7],
     lookAt: [3.3, 1.6],
+    pose: 'sit',
   },
 }
 

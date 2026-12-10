@@ -14,6 +14,7 @@ type SceneProps = {
 export function Scene({ onArrive }: SceneProps) {
   const [hoveredId, setHoveredId] = useState<InteractableId | null>(null)
   const [command, setCommand] = useState<WalkCommand | null>(null)
+  const [guitarHeld, setGuitarHeld] = useState(false)
   const seq = useRef(0)
 
   const api = useMemo<InteractionApi>(
@@ -23,11 +24,14 @@ export function Scene({ onArrive }: SceneProps) {
       unhover: (id) => setHoveredId((cur) => (cur === id ? null : cur)),
       select: (id) => {
         const def = INTERACTABLES[id]
+        // 点击后收起气泡：吉他被取走时会丢失鼠标移出事件，气泡可能卡住
+        setHoveredId(null)
         seq.current += 1
         setCommand({
           id,
           dest: def.stand,
           facing: facingFrom(def.stand, def.lookAt),
+          pose: def.pose,
           seq: seq.current,
         })
       },
@@ -57,9 +61,13 @@ export function Scene({ onArrive }: SceneProps) {
       />
 
       <InteractionContext.Provider value={api}>
-        <Room />
+        <Room guitarOnStand={!guitarHeld} />
       </InteractionContext.Provider>
-      <Character command={command} onArrive={(id) => onArrive?.(id as InteractableId)} />
+      <Character
+        command={command}
+        onArrive={(id) => onArrive?.(id as InteractableId)}
+        onHoldingGuitarChange={setGuitarHeld}
+      />
 
       <OrbitControls
         target={[0, 1.6, 0]}
