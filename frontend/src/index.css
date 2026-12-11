@@ -22,6 +22,20 @@ body,
   background: radial-gradient(ellipse at 50% 42%, #9db9dc 0%, #6f8fbf 48%, #46659a 100%);
 }
 
+/* 太阳在房间后方偏右：镜头看不到天空，用右上角的光晕交代光线从哪来 */
+.app::before {
+  content: '';
+  position: absolute;
+  top: -4%;
+  right: 10%;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fffbe0 0%, #fff0b0 28%, rgba(255, 232, 150, 0.55) 48%, rgba(255, 232, 150, 0) 72%);
+  filter: blur(2px);
+  pointer-events: none;
+}
+
 /* 物体悬浮提示气泡 */
 .tooltip {
   display: flex;

@@ -2,6 +2,7 @@ import { Block } from './Block'
 import { Mat } from './materials'
 import { GuitarModel } from './GuitarModel'
 import { Interactive } from './Interactive'
+import { WINDOW_CENTER, WINDOW_OPEN } from './window'
 
 /** 房间边长（x、z 方向）与墙高。地板中心在原点，墙在 x=-HALF 与 z=-HALF 两侧。 */
 export const ROOM_SIZE = 8
@@ -41,13 +42,26 @@ function Walls() {
         position={[-HALF - WALL_T / 2, WALL_HEIGHT / 2, -WALL_T / 2]}
         radius={0.05}
       />
-      {/* 后侧墙（z = -HALF） */}
-      <Block
-        size={[ROOM_SIZE, WALL_HEIGHT, WALL_T]}
-        color={COLORS.wall}
-        position={[0, WALL_HEIGHT / 2, -HALF - WALL_T / 2]}
-        radius={0.05}
-      />
+      {/* 后侧墙（z = -HALF）：在窗洞四周拼四块，窗洞是真的空洞，阳光才能照进来 */}
+      {(() => {
+        const [cx, cy] = WINDOW_CENTER
+        const [ow, oh] = WINDOW_OPEN
+        const x0 = cx - ow / 2
+        const x1 = cx + ow / 2
+        const y0 = cy - oh / 2
+        const y1 = cy + oh / 2
+        const z = -HALF - WALL_T / 2
+        const left = x0 + HALF // 左侧墙块宽度（墙从 -HALF 到 HALF）
+        const right = HALF - x1
+        return (
+          <>
+            <Block size={[left, WALL_HEIGHT, WALL_T]} color={COLORS.wall} position={[-HALF + left / 2, WALL_HEIGHT / 2, z]} radius={0.05} />
+            <Block size={[right, WALL_HEIGHT, WALL_T]} color={COLORS.wall} position={[HALF - right / 2, WALL_HEIGHT / 2, z]} radius={0.05} />
+            <Block size={[ow, y0, WALL_T]} color={COLORS.wall} position={[cx, y0 / 2, z]} radius={0.05} />
+            <Block size={[ow, WALL_HEIGHT - y1, WALL_T]} color={COLORS.wall} position={[cx, (y1 + WALL_HEIGHT) / 2, z]} radius={0.05} />
+          </>
+        )
+      })()}
       {/* 踢脚线 */}
       <Block
         size={[0.1, 0.3, ROOM_SIZE]}
@@ -66,16 +80,26 @@ function Walls() {
 }
 
 function Window() {
+  const [ow, oh] = WINDOW_OPEN
+  const bar = 0.15 // 窗框宽度
   return (
-    <group position={[2, 2.4, -HALF + 0.02]}>
-      <Block size={[2.2, 1.8, 0.12]} mat="plastic" color={COLORS.white} radius={0.06} />
-      <mesh position={[0, 0, 0.07]}>
-        <planeGeometry args={[1.9, 1.5]} />
-        <Mat kind="glass" color="#bfe6ff" emissive="#9ad4ff" emissiveIntensity={0.55} />
+    // 原点在窗洞中心，z 贴着后墙内表面
+    <group position={WINDOW_CENTER}>
+      {/* 窗框：四根条围着窗洞，投影时窗洞边缘会形成光斑的轮廓 */}
+      <Block size={[ow + 2 * bar, bar, 0.14]} mat="plastic" color={COLORS.white} position={[0, oh / 2 + bar / 2, -0.04]} radius={0.04} />
+      <Block size={[ow + 2 * bar, bar, 0.14]} mat="plastic" color={COLORS.white} position={[0, -oh / 2 - bar / 2, -0.04]} radius={0.04} />
+      <Block size={[bar, oh, 0.14]} mat="plastic" color={COLORS.white} position={[-ow / 2 - bar / 2, 0, -0.04]} radius={0.04} />
+      <Block size={[bar, oh, 0.14]} mat="plastic" color={COLORS.white} position={[ow / 2 + bar / 2, 0, -0.04]} radius={0.04} />
+      {/* 窗格：十字，会在地上投出十字形的影子 */}
+      <Block size={[0.07, oh, 0.08]} mat="plastic" color={COLORS.white} position={[0, 0, -0.04]} radius={0.02} />
+      <Block size={[ow, 0.07, 0.08]} mat="plastic" color={COLORS.white} position={[0, 0, -0.04]} radius={0.02} />
+      {/* 玻璃：几乎透明，不挡光（不投影） */}
+      <mesh position={[0, 0, -0.04]}>
+        <planeGeometry args={[ow, oh]} />
+        <Mat kind="glass" color="#dff1ff" transparent opacity={0.12} depthWrite={false} />
       </mesh>
-      {/* 窗格 */}
-      <Block size={[0.07, 1.5, 0.08]} mat="plastic" color={COLORS.white} position={[0, 0, 0.1]} radius={0.02} />
-      <Block size={[1.9, 0.07, 0.08]} mat="plastic" color={COLORS.white} position={[0, 0, 0.1]} radius={0.02} />
+      {/* 窗台 */}
+      <Block size={[ow + 0.5, 0.08, 0.3]} mat="wood" color={COLORS.wood} position={[0, -oh / 2 - bar - 0.02, 0.1]} radius={0.03} />
     </group>
   )
 }
@@ -289,7 +313,7 @@ export function Room({ guitarOnStand = true }: { guitarOnStand?: boolean }) {
       <Chair />
 
       {/* 可交互物体：pivot 取物体底部中心，labelY 是提示气泡的高度 */}
-      <Interactive id="window" pivot={[2, 2.4, -HALF + 0.02]} labelY={1.3}>
+      <Interactive id="window" pivot={WINDOW_CENTER} labelY={1.4}>
         <Window />
       </Interactive>
       <Interactive id="desk" pivot={[-1.6, 0, -HALF + 0.9]} labelY={2.5}>

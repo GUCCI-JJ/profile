@@ -5,7 +5,9 @@ import { NoToneMapping } from 'three'
 import { Character, type WalkCommand } from './Character'
 import { facingFrom, INTERACTABLES, type InteractableId } from './interactables'
 import { InteractionContext, type InteractionApi } from './interaction'
+import { Outdoors } from './Outdoors'
 import { Room } from './Room'
+import { Sunlight } from './Sunlight'
 
 type SceneProps = {
   /** 小人走到物体站位并转好身后触发，后续在这里打开 modal */
@@ -45,7 +47,7 @@ export function Scene({ onArrive }: SceneProps) {
       shadows
       dpr={[1, 2]}
       gl={{ toneMapping: NoToneMapping }}
-      camera={{ position: [9, 8, 9], fov: 32, near: 0.1, far: 100 }}
+      camera={{ position: [12.5, 11, 12.5], fov: 32, near: 0.1, far: 200 }}
     >
       {/* 环境反射：用几块"灯箱"拼出一个看不见的摄影棚，不需要联网下载 HDR */}
       <Environment resolution={256} environmentIntensity={0.7}>
@@ -73,6 +75,9 @@ export function Scene({ onArrive }: SceneProps) {
       {/* 窗边的冷色补光，和墙灯的暖光形成冷暖对比 */}
       <pointLight position={[2, 2.4, -3.2]} color="#cfe6ff" intensity={1.6} distance={7} decay={2} />
 
+      <Sunlight />
+      <Outdoors />
+
       <InteractionContext.Provider value={api}>
         <Room guitarOnStand={!guitarHeld} />
       </InteractionContext.Provider>
@@ -85,8 +90,8 @@ export function Scene({ onArrive }: SceneProps) {
       <OrbitControls
         target={[0, 1.6, 0]}
         enablePan={false}
-        minDistance={9}
-        maxDistance={22}
+        minDistance={10}
+        maxDistance={30}
         minPolarAngle={Math.PI / 5}
         maxPolarAngle={Math.PI / 2.3}
         minAzimuthAngle={Math.PI / 12}
