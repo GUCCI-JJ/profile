@@ -1,4 +1,4 @@
-import { OrbitControls } from '@react-three/drei'
+import { Environment, Lightformer, OrbitControls } from '@react-three/drei'
 import { Canvas } from '@react-three/fiber'
 import { useMemo, useRef, useState } from 'react'
 import { NoToneMapping } from 'three'
@@ -47,8 +47,15 @@ export function Scene({ onArrive }: SceneProps) {
       gl={{ toneMapping: NoToneMapping }}
       camera={{ position: [9, 8, 9], fov: 32, near: 0.1, far: 100 }}
     >
+      {/* 环境反射：用几块"灯箱"拼出一个看不见的摄影棚，不需要联网下载 HDR */}
+      <Environment resolution={256} environmentIntensity={0.7}>
+        <Lightformer form="rect" intensity={2.4} color="#fff1dd" position={[4, 7, 5]} scale={[10, 6, 1]} target={[0, 0, 0]} />
+        <Lightformer form="rect" intensity={1.2} color="#cfe6ff" position={[-7, 3, -3]} scale={[6, 6, 1]} target={[0, 0, 0]} />
+        <Lightformer form="rect" intensity={1.4} color="#ffd7b0" position={[0, 1, 8]} scale={[8, 3, 1]} target={[0, 0, 0]} />
+      </Environment>
+
       {/* 暖色柔光：天光偏奶白、地面反光偏粉，整体不压暗 */}
-      <hemisphereLight args={['#fff4e6', '#f6d3c8', 1.15]} />
+      <hemisphereLight args={['#fff4e6', '#f6d3c8', 0.85]} />
       {/* 主光：暖白，从镜头一侧斜上方打入，阴影软一点 */}
       <directionalLight
         position={[6, 10, 5]}

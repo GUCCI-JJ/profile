@@ -1,4 +1,5 @@
 import { Block } from './Block'
+import { Mat } from './materials'
 import { GuitarModel } from './GuitarModel'
 import { Interactive } from './Interactive'
 
@@ -30,7 +31,7 @@ function Walls() {
       {/* 地板 */}
       <Block
         size={[ROOM_SIZE + WALL_T, 0.3, ROOM_SIZE + WALL_T]}
-        color={COLORS.floor}
+        mat="floor" color={COLORS.floor}
         position={[-WALL_T / 2, -0.15, -WALL_T / 2]}
       />
       {/* 左侧墙（x = -HALF） */}
@@ -50,13 +51,13 @@ function Walls() {
       {/* 踢脚线 */}
       <Block
         size={[0.1, 0.3, ROOM_SIZE]}
-        color={COLORS.baseboard}
+        mat="wood" color={COLORS.baseboard}
         position={[-HALF + 0.05, 0.15, 0]}
         radius={0.03}
       />
       <Block
         size={[ROOM_SIZE - 0.1, 0.3, 0.1]}
-        color={COLORS.baseboard}
+        mat="wood" color={COLORS.baseboard}
         position={[0.05, 0.15, -HALF + 0.05]}
         radius={0.03}
       />
@@ -67,14 +68,14 @@ function Walls() {
 function Window() {
   return (
     <group position={[2, 2.4, -HALF + 0.02]}>
-      <Block size={[2.2, 1.8, 0.12]} color={COLORS.white} radius={0.06} />
+      <Block size={[2.2, 1.8, 0.12]} mat="plastic" color={COLORS.white} radius={0.06} />
       <mesh position={[0, 0, 0.07]}>
         <planeGeometry args={[1.9, 1.5]} />
-        <meshStandardMaterial color="#bfe6ff" emissive="#9ad4ff" emissiveIntensity={0.55} />
+        <Mat kind="glass" color="#bfe6ff" emissive="#9ad4ff" emissiveIntensity={0.55} />
       </mesh>
       {/* 窗格 */}
-      <Block size={[0.07, 1.5, 0.08]} color={COLORS.white} position={[0, 0, 0.1]} radius={0.02} />
-      <Block size={[1.9, 0.07, 0.08]} color={COLORS.white} position={[0, 0, 0.1]} radius={0.02} />
+      <Block size={[0.07, 1.5, 0.08]} mat="plastic" color={COLORS.white} position={[0, 0, 0.1]} radius={0.02} />
+      <Block size={[1.9, 0.07, 0.08]} mat="plastic" color={COLORS.white} position={[0, 0, 0.1]} radius={0.02} />
     </group>
   )
 }
@@ -83,7 +84,7 @@ function Desk() {
   return (
     <group position={[-1.6, 0, -HALF + 0.9]}>
       {/* 桌面 */}
-      <Block size={[2.6, 0.12, 1.3]} color={COLORS.wood} position={[0, 1.1, 0]} />
+      <Block size={[2.6, 0.12, 1.3]} mat="wood" color={COLORS.wood} position={[0, 1.1, 0]} />
       {/* 桌腿 */}
       {[
         [-1.2, -0.55],
@@ -94,27 +95,27 @@ function Desk() {
         <Block
           key={`${x}${z}`}
           size={[0.14, 1.05, 0.14]}
-          color={COLORS.woodDark}
+          mat="wood" color={COLORS.woodDark}
           position={[x, 0.525, z]}
           radius={0.04}
         />
       ))}
       {/* 显示器 */}
-      <Block size={[1.1, 0.7, 0.07]} color={COLORS.white} position={[0, 1.78, -0.25]} />
+      <Block size={[1.1, 0.7, 0.07]} mat="plastic" color={COLORS.white} position={[0, 1.78, -0.25]} />
       <mesh position={[0, 1.78, -0.21]}>
         <planeGeometry args={[1.0, 0.6]} />
-        <meshStandardMaterial color={COLORS.screen} emissive="#6f8cc9" emissiveIntensity={0.4} />
+        <Mat kind="glass" color={COLORS.screen} emissive="#6f8cc9" emissiveIntensity={0.4} />
       </mesh>
-      <Block size={[0.12, 0.3, 0.1]} color={COLORS.white} position={[0, 1.31, -0.25]} />
-      <Block size={[0.5, 0.05, 0.3]} color={COLORS.white} position={[0, 1.18, -0.25]} />
+      <Block size={[0.12, 0.3, 0.1]} mat="plastic" color={COLORS.white} position={[0, 1.31, -0.25]} />
+      <Block size={[0.5, 0.05, 0.3]} mat="plastic" color={COLORS.white} position={[0, 1.18, -0.25]} />
       {/* 键盘 */}
-      <Block size={[0.8, 0.05, 0.28]} color={COLORS.white} position={[0, 1.19, 0.42]} radius={0.02} />
+      <Block size={[0.8, 0.05, 0.28]} mat="plastic" color={COLORS.white} position={[0, 1.19, 0.42]} radius={0.02} />
       {/* 鼠标 */}
-      <Block size={[0.1, 0.04, 0.16]} color={COLORS.white} position={[0.6, 1.18, 0.42]} radius={0.02} />
+      <Block size={[0.1, 0.04, 0.16]} mat="plastic" color={COLORS.white} position={[0.6, 1.18, 0.42]} radius={0.02} />
       {/* 马克杯 */}
       <mesh position={[0.95, 1.27, 0.15]} castShadow>
         <cylinderGeometry args={[0.1, 0.1, 0.22, 20]} />
-        <meshStandardMaterial color="#8fc7ef" roughness={0.7} />
+        <Mat kind="ceramic" color="#8fc7ef" />
       </mesh>
     </group>
   )
@@ -123,8 +124,8 @@ function Desk() {
 function Chair() {
   return (
     <group position={[-1.6, 0, -HALF + 2.0]} rotation={[0, Math.PI, 0]}>
-      <Block size={[0.8, 0.14, 0.8]} color={COLORS.rugTrim} position={[0, 0.7, 0]} radius={0.06} />
-      <Block size={[0.8, 0.8, 0.14]} color={COLORS.rugTrim} position={[0, 1.15, -0.33]} radius={0.06} />
+      <Block size={[0.8, 0.14, 0.8]} mat="fabric" color={COLORS.rugTrim} position={[0, 0.7, 0]} radius={0.06} />
+      <Block size={[0.8, 0.8, 0.14]} mat="fabric" color={COLORS.rugTrim} position={[0, 1.15, -0.33]} radius={0.06} />
       {[
         [-0.3, -0.3],
         [0.3, -0.3],
@@ -134,7 +135,7 @@ function Chair() {
         <Block
           key={`${x}${z}`}
           size={[0.1, 0.65, 0.1]}
-          color={COLORS.woodDark}
+          mat="wood" color={COLORS.woodDark}
           position={[x, 0.325, z]}
           radius={0.03}
         />
@@ -149,17 +150,17 @@ function Bookshelf() {
   return (
     <group position={[-HALF + 0.45, 0, 1.2]} rotation={[0, Math.PI / 2, 0]}>
       {/* 柜体：左右侧板、顶/底板、背板 */}
-      <Block size={[0.08, 2.8, 0.7]} color={COLORS.wood} position={[-0.86, 1.4, 0]} radius={0.03} />
-      <Block size={[0.08, 2.8, 0.7]} color={COLORS.wood} position={[0.86, 1.4, 0]} radius={0.03} />
-      <Block size={[1.8, 0.08, 0.7]} color={COLORS.wood} position={[0, 2.76, 0]} radius={0.03} />
-      <Block size={[1.8, 0.08, 0.7]} color={COLORS.wood} position={[0, 0.04, 0]} radius={0.03} />
-      <Block size={[1.8, 2.8, 0.06]} color={COLORS.woodDark} position={[0, 1.4, -0.32]} radius={0.02} />
+      <Block size={[0.08, 2.8, 0.7]} mat="wood" color={COLORS.wood} position={[-0.86, 1.4, 0]} radius={0.03} />
+      <Block size={[0.08, 2.8, 0.7]} mat="wood" color={COLORS.wood} position={[0.86, 1.4, 0]} radius={0.03} />
+      <Block size={[1.8, 0.08, 0.7]} mat="wood" color={COLORS.wood} position={[0, 2.76, 0]} radius={0.03} />
+      <Block size={[1.8, 0.08, 0.7]} mat="wood" color={COLORS.wood} position={[0, 0.04, 0]} radius={0.03} />
+      <Block size={[1.8, 2.8, 0.06]} mat="wood" color={COLORS.woodDark} position={[0, 1.4, -0.32]} radius={0.02} />
       {/* 中间隔板 */}
       {[0.7, 1.4, 2.1].map((y) => (
         <Block
           key={y}
           size={[1.64, 0.06, 0.62]}
-          color={COLORS.woodDark}
+          mat="wood" color={COLORS.woodDark}
           position={[0, y, 0.0]}
           radius={0.02}
         />
@@ -172,7 +173,7 @@ function Bookshelf() {
             <Block
               key={`${row}-${i}`}
               size={[0.18, h, 0.4]}
-              color={books[(i + row * 2) % books.length] as string}
+              mat="paper" color={books[(i + row * 2) % books.length] as string}
               position={[-0.6 + i * 0.28, base + h / 2 + 0.03, 0]}
               radius={0.03}
             />
@@ -188,11 +189,11 @@ function Rug() {
     <group position={[0.3, 0, 0.9]}>
       <mesh position={[0, 0.02, 0]} receiveShadow>
         <cylinderGeometry args={[2.0, 2.0, 0.04, 48]} />
-        <meshStandardMaterial color={COLORS.rugTrim} roughness={1} />
+        <Mat kind="fabric" color={COLORS.rugTrim} />
       </mesh>
       <mesh position={[0, 0.045, 0]} receiveShadow>
         <cylinderGeometry args={[1.7, 1.7, 0.04, 48]} />
-        <meshStandardMaterial color={COLORS.rug} roughness={1} />
+        <Mat kind="fabric" color={COLORS.rug} />
       </mesh>
     </group>
   )
@@ -203,19 +204,19 @@ function Plant() {
     <group position={[HALF - 0.8, 0, -HALF + 0.8]}>
       <mesh position={[0, 0.35, 0]} castShadow receiveShadow>
         <cylinderGeometry args={[0.38, 0.28, 0.7, 24]} />
-        <meshStandardMaterial color={COLORS.pot} roughness={0.8} />
+        <Mat kind="terracotta" color={COLORS.pot} />
       </mesh>
       <mesh position={[0, 1.05, 0]} castShadow>
         <sphereGeometry args={[0.5, 24, 24]} />
-        <meshStandardMaterial color={COLORS.leaf} roughness={0.9} />
+        <Mat kind="leaf" color={COLORS.leaf} />
       </mesh>
       <mesh position={[0.28, 1.45, 0.1]} castShadow>
         <sphereGeometry args={[0.34, 24, 24]} />
-        <meshStandardMaterial color={COLORS.leafDark} roughness={0.9} />
+        <Mat kind="leaf" color={COLORS.leafDark} />
       </mesh>
       <mesh position={[-0.25, 1.4, -0.1]} castShadow>
         <sphereGeometry args={[0.3, 24, 24]} />
-        <meshStandardMaterial color={COLORS.leaf} roughness={0.9} />
+        <Mat kind="leaf" color={COLORS.leaf} />
       </mesh>
     </group>
   )
@@ -225,11 +226,11 @@ function Plant() {
 function Guitar({ onStand }: { onStand: boolean }) {
   return (
     <group position={[HALF - 0.7, 0, 1.6]}>
-      <Block size={[0.8, 0.06, 0.5]} color={COLORS.woodDark} position={[0, 0.03, -0.05]} radius={0.03} />
-      <Block size={[0.07, 0.62, 0.07]} color={COLORS.woodDark} position={[0, 0.34, -0.12]} radius={0.03} />
-      <Block size={[0.55, 0.06, 0.1]} color={COLORS.woodDark} position={[0, 0.62, -0.06]} radius={0.03} />
-      <Block size={[0.06, 0.2, 0.1]} color={COLORS.woodDark} position={[-0.28, 0.7, -0.06]} radius={0.03} />
-      <Block size={[0.06, 0.2, 0.1]} color={COLORS.woodDark} position={[0.28, 0.7, -0.06]} radius={0.03} />
+      <Block size={[0.8, 0.06, 0.5]} mat="wood" color={COLORS.woodDark} position={[0, 0.03, -0.05]} radius={0.03} />
+      <Block size={[0.07, 0.62, 0.07]} mat="wood" color={COLORS.woodDark} position={[0, 0.34, -0.12]} radius={0.03} />
+      <Block size={[0.55, 0.06, 0.1]} mat="wood" color={COLORS.woodDark} position={[0, 0.62, -0.06]} radius={0.03} />
+      <Block size={[0.06, 0.2, 0.1]} mat="wood" color={COLORS.woodDark} position={[-0.28, 0.7, -0.06]} radius={0.03} />
+      <Block size={[0.06, 0.2, 0.1]} mat="wood" color={COLORS.woodDark} position={[0.28, 0.7, -0.06]} radius={0.03} />
       {onStand && (
         <group position={[0, 1.02, 0]} rotation={[-0.08, 0, 0]}>
           <GuitarModel />
@@ -243,10 +244,10 @@ function Guitar({ onStand }: { onStand: boolean }) {
 function Sconce({ position, rotationY }: { position: [number, number, number]; rotationY: number }) {
   return (
     <group position={position} rotation={[0, rotationY, 0]}>
-      <Block size={[0.1, 0.34, 0.05]} color={COLORS.white} position={[0, 0, 0.025]} radius={0.02} />
+      <Block size={[0.1, 0.34, 0.05]} mat="plastic" color={COLORS.white} position={[0, 0, 0.025]} radius={0.02} />
       <mesh position={[0, 0, 0.2]}>
         <sphereGeometry args={[0.15, 24, 24]} />
-        <meshStandardMaterial color="#ffe2a8" emissive="#ffc766" emissiveIntensity={1.1} />
+        <Mat kind="glass" color="#ffe2a8" emissive="#ffc766" emissiveIntensity={1.1} />
       </mesh>
       <pointLight position={[0, 0, 0.45]} color="#ffc98a" intensity={2.6} distance={6}  decay={2} />
     </group>
@@ -258,18 +259,18 @@ function WallFrames() {
     <group>
       {/* 后墙上的画框 */}
       <group position={[-3.2, 2.6, -HALF + 0.02]}>
-        <Block size={[0.9, 1.1, 0.08]} color={COLORS.woodDark} />
+        <Block size={[0.9, 1.1, 0.08]} mat="wood" color={COLORS.woodDark} />
         <mesh position={[0, 0, 0.05]}>
           <planeGeometry args={[0.7, 0.9]} />
-          <meshStandardMaterial color="#9bd6a8" />
+          <Mat kind="paper" color="#9bd6a8" />
         </mesh>
       </group>
       {/* 左墙上的画框 */}
       <group position={[-HALF + 0.02, 2.5, -1.2]} rotation={[0, Math.PI / 2, 0]}>
-        <Block size={[1.2, 0.9, 0.08]} color={COLORS.woodDark} />
+        <Block size={[1.2, 0.9, 0.08]} mat="wood" color={COLORS.woodDark} />
         <mesh position={[0, 0, 0.05]}>
           <planeGeometry args={[1.0, 0.7]} />
-          <meshStandardMaterial color="#8fc7ef" />
+          <Mat kind="paper" color="#8fc7ef" />
         </mesh>
       </group>
     </group>

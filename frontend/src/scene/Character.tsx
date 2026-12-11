@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import type { Group } from 'three'
 import { BookModel } from './BookModel'
 import { GuitarModel } from './GuitarModel'
+import { Mat } from './materials'
 import type { PoseName } from './interactables'
 import { findPath, type Vec2 } from './pathfinding'
 
@@ -326,11 +327,11 @@ export function Character({
           <group key={x} ref={ref} position={[x, HIP_Y, 0]}>
             <mesh position={[0, -0.2, 0]} castShadow>
               <capsuleGeometry args={[0.1, 0.28, 8, 16]} />
-              <meshStandardMaterial color={PANTS} roughness={0.8} />
+              <Mat kind="cloth" color={PANTS} />
             </mesh>
             <mesh position={[0, 0.08 - HIP_Y, 0.05]} scale={[1, 0.65, 1.4]} castShadow>
               <sphereGeometry args={[0.13, 20, 20]} />
-              <meshStandardMaterial color={SHOE} roughness={0.7} />
+              <Mat kind="shoe" color={SHOE} />
             </mesh>
           </group>
         ))}
@@ -339,7 +340,7 @@ export function Character({
         <group ref={upper} position={[0, HIP_Y, 0]}>
           <mesh position={[0, 0.26, 0]} castShadow>
             <capsuleGeometry args={[0.24, 0.3, 8, 20]} />
-            <meshStandardMaterial color={SHIRT} roughness={0.8} />
+            <Mat kind="cloth" color={SHIRT} />
           </mesh>
 
           {/* 手持的吉他：横抱在身前，琴颈朝角色左侧斜上方 */}
@@ -362,11 +363,11 @@ export function Character({
             <group key={x} ref={ref} position={[x, 0.46, 0]}>
               <mesh position={[0, -0.2, 0]} castShadow>
                 <capsuleGeometry args={[0.075, 0.26, 8, 14]} />
-                <meshStandardMaterial color={SHIRT} roughness={0.8} />
+                <Mat kind="cloth" color={SHIRT} />
               </mesh>
               <mesh position={[0, -0.42, 0]} castShadow>
                 <sphereGeometry args={[0.08, 16, 16]} />
-                <meshStandardMaterial color={SKIN} roughness={0.8} />
+                <Mat kind="skin" color={SKIN} />
               </mesh>
             </group>
           ))}
@@ -375,25 +376,25 @@ export function Character({
           <group ref={head} position={[0, 0.86, 0]}>
             <mesh castShadow>
               <sphereGeometry args={[0.36, 32, 32]} />
-              <meshStandardMaterial color={SKIN} roughness={0.75} />
+              <Mat kind="skin" color={SKIN} />
             </mesh>
             {/* 头发：上半球罩在头顶并略向后 */}
             <mesh position={[0, 0.03, -0.03]} rotation={[-0.25, 0, 0]} castShadow>
               <sphereGeometry args={[0.385, 32, 32, 0, Math.PI * 2, 0, Math.PI / 2]} />
-              <meshStandardMaterial color={HAIR} roughness={0.9} />
+              <Mat kind="hair" color={HAIR} />
             </mesh>
             {/* 眼睛 */}
             {[-0.13, 0.13].map((x) => (
               <mesh key={x} position={[x, 0.02, 0.33]} scale={[1, 1.25, 0.6]}>
                 <sphereGeometry args={[0.045, 16, 16]} />
-                <meshStandardMaterial color="#2b2b3a" roughness={0.4} />
+                <Mat kind="ceramic" color="#2b2b3a" />
               </mesh>
             ))}
             {/* 腮红 */}
             {[-0.21, 0.21].map((x) => (
               <mesh key={x} position={[x, -0.08, 0.3]} scale={[1.3, 0.8, 0.4]}>
                 <sphereGeometry args={[0.05, 16, 16]} />
-                <meshStandardMaterial color="#ff9a9a" roughness={0.9} />
+                <Mat kind="paint" color="#ff9a9a" />
               </mesh>
             ))}
           </group>
