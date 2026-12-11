@@ -10,8 +10,8 @@ const WALL_T = 0.3
 
 const COLORS = {
   floor: '#e8c9a0',
-  wall: '#fff3e6',
-  wallSide: '#fbe9d8',
+  wall: '#fff1e8',
+  wallSide: '#fde6da',
   baseboard: '#d9b99a',
   wood: '#c98f5b',
   woodDark: '#a8703f',
@@ -239,6 +239,20 @@ function Guitar({ onStand }: { onStand: boolean }) {
   )
 }
 
+/** 墙灯：暖黄灯罩 + 一盏暖色点光，照亮附近的墙面和家具。rotationY 让灯朝向房间内侧。 */
+function Sconce({ position, rotationY }: { position: [number, number, number]; rotationY: number }) {
+  return (
+    <group position={position} rotation={[0, rotationY, 0]}>
+      <Block size={[0.1, 0.34, 0.05]} color={COLORS.white} position={[0, 0, 0.025]} radius={0.02} />
+      <mesh position={[0, 0, 0.2]}>
+        <sphereGeometry args={[0.15, 24, 24]} />
+        <meshStandardMaterial color="#ffe2a8" emissive="#ffc766" emissiveIntensity={1.1} />
+      </mesh>
+      <pointLight position={[0, 0, 0.45]} color="#ffc98a" intensity={2.6} distance={6}  decay={2} />
+    </group>
+  )
+}
+
 function WallFrames() {
   return (
     <group>
@@ -267,6 +281,9 @@ export function Room({ guitarOnStand = true }: { guitarOnStand?: boolean }) {
     <group>
       <Walls />
       <WallFrames />
+      {/* 后墙靠书桌一侧、左墙靠前一侧各一盏墙灯 */}
+      <Sconce position={[-0.2, 2.7, -HALF]} rotationY={0} />
+      <Sconce position={[-HALF, 2.7, 2.9]} rotationY={Math.PI / 2} />
       <Rug />
       <Chair />
 

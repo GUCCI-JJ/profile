@@ -1,6 +1,7 @@
 import { OrbitControls } from '@react-three/drei'
 import { Canvas } from '@react-three/fiber'
 import { useMemo, useRef, useState } from 'react'
+import { NoToneMapping } from 'three'
 import { Character, type WalkCommand } from './Character'
 import { facingFrom, INTERACTABLES, type InteractableId } from './interactables'
 import { InteractionContext, type InteractionApi } from './interaction'
@@ -43,14 +44,16 @@ export function Scene({ onArrive }: SceneProps) {
     <Canvas
       shadows
       dpr={[1, 2]}
+      gl={{ toneMapping: NoToneMapping }}
       camera={{ position: [9, 8, 9], fov: 32, near: 0.1, far: 100 }}
     >
-      <color attach="background" args={['#dff0fb']} />
-
-      <hemisphereLight args={['#ffffff', '#f3d9c0', 1.5]} />
+      {/* 暖色柔光：天光偏奶白、地面反光偏粉，整体不压暗 */}
+      <hemisphereLight args={['#fff4e6', '#f6d3c8', 1.15]} />
+      {/* 主光：暖白，从镜头一侧斜上方打入，阴影软一点 */}
       <directionalLight
         position={[6, 10, 5]}
-        intensity={1.6}
+        color="#fff0dc"
+        intensity={1.45}
         castShadow
         shadow-mapSize={[2048, 2048]}
         shadow-camera-left={-8}
@@ -58,7 +61,10 @@ export function Scene({ onArrive }: SceneProps) {
         shadow-camera-top={8}
         shadow-camera-bottom={-8}
         shadow-bias={-0.0004}
+        shadow-radius={6}
       />
+      {/* 窗边的冷色补光，和墙灯的暖光形成冷暖对比 */}
+      <pointLight position={[2, 2.4, -3.2]} color="#cfe6ff" intensity={1.6} distance={7} decay={2} />
 
       <InteractionContext.Provider value={api}>
         <Room guitarOnStand={!guitarHeld} />
